@@ -47,7 +47,7 @@ async def upload_document(
 
     page_count = pdf.page_count
 
-    if page_count >= 5000:
+    if page_count > 5000:
         pdf.close()
         logger.warning("PDF upload rejected | reason=page_limit_exceeded | pages=%d", page_count)
         raise HTTPException(

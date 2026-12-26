@@ -7,6 +7,8 @@ from app.core.logging_config import configure_logging
 from app.core.request_logging import RequestLoggingMiddleware
 from contextlib import asynccontextmanager
 import sys
+from fastapi import Depends
+from app.core.auth import verify_token
 
 
 if "pytest" not in sys.modules:
@@ -32,12 +34,20 @@ app.include_router(query_router)
 @app.get("/")
 def root():
     print("Ask AI is running")
-    #return {"message": "Ask AI API is running"}
+    return {"message": "Ask AI API is running"}
 
 
 @app.get("/health")
 def health():
     return {"status": "healthy"}
+
+
+@app.get("/auth/test")
+def test_auth(payload: dict = Depends(verify_token)):
+    return {
+        "message": "Authentication successful",
+        "cognito_sub": payload["sub"]
+    }
 
 
 
